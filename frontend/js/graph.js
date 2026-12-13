@@ -58,14 +58,14 @@ function roundedSegments(points, radius = 10, blockers = []) {
 
 // transition edges each take the next of these, so edges running side by side can be told apart (theme colors only)
 const EDGE_COLORS = [
-    "color-mix(in oklch, var(--info) 85%, var(--fg))",
-    "color-mix(in oklch, var(--ok) 85%, var(--fg))",
-    "color-mix(in oklch, var(--accent-alt) 80%, var(--fg))",
-    "color-mix(in oklch, var(--warn) 55%, var(--ok))",
-    "color-mix(in oklch, var(--danger) 45%, var(--accent-alt))",
-    "color-mix(in oklch, var(--info) 50%, var(--ok))",
-    "color-mix(in oklch, var(--warn) 75%, var(--fg))",
-    "color-mix(in oklch, var(--info) 50%, var(--accent-alt))",
+    "color-mix(in oklch, var(--dimos-desktop--primary--fg--info) 85%, var(--dimos-desktop--primary--fg--normal))",
+    "color-mix(in oklch, var(--dimos-desktop--primary--fg--ok) 85%, var(--dimos-desktop--primary--fg--normal))",
+    "color-mix(in oklch, var(--dimos-desktop--primary--fg--accent-alt) 80%, var(--dimos-desktop--primary--fg--normal))",
+    "color-mix(in oklch, var(--dimos-desktop--primary--fg--warn) 55%, var(--dimos-desktop--primary--fg--ok))",
+    "color-mix(in oklch, var(--dimos-desktop--primary--fg--danger) 45%, var(--dimos-desktop--primary--fg--accent-alt))",
+    "color-mix(in oklch, var(--dimos-desktop--primary--fg--info) 50%, var(--dimos-desktop--primary--fg--ok))",
+    "color-mix(in oklch, var(--dimos-desktop--primary--fg--warn) 75%, var(--dimos-desktop--primary--fg--normal))",
+    "color-mix(in oklch, var(--dimos-desktop--primary--fg--info) 50%, var(--dimos-desktop--primary--fg--accent-alt))",
 ]
 
 // how wide a routed edge swings round its corners when it falls back to rounded corners
@@ -122,11 +122,11 @@ function cuts([p0, p1, p2, p3], boxes, margin = 2) {
 }
 
 const HUES = [
-    "color-mix(in oklch, var(--info) 55%, var(--ok))",
-    "color-mix(in oklch, var(--accent-alt) 55%, var(--danger))",
-    "color-mix(in oklch, var(--warn) 50%, var(--danger))",
-    "color-mix(in oklch, var(--info) 50%, var(--accent-alt))",
-    "color-mix(in oklch, var(--ok) 50%, var(--warn))",
+    "color-mix(in oklch, var(--dimos-desktop--primary--fg--info) 55%, var(--dimos-desktop--primary--fg--ok))",
+    "color-mix(in oklch, var(--dimos-desktop--primary--fg--accent-alt) 55%, var(--dimos-desktop--primary--fg--danger))",
+    "color-mix(in oklch, var(--dimos-desktop--primary--fg--warn) 50%, var(--dimos-desktop--primary--fg--danger))",
+    "color-mix(in oklch, var(--dimos-desktop--primary--fg--info) 50%, var(--dimos-desktop--primary--fg--accent-alt))",
+    "color-mix(in oklch, var(--dimos-desktop--primary--fg--ok) 50%, var(--dimos-desktop--primary--fg--warn))",
 ]
 
 /** The point on `path` nearest to `point`, from a coarse walk along it. */
@@ -223,8 +223,8 @@ export class GraphView {
     measure(node) {
         const context = (this.canvas ??= document.createElement("canvas")).getContext("2d")
         const style = getComputedStyle(this.container)
-        const sans = style.getPropertyValue("--sans") || "sans-serif"
-        const mono = style.getPropertyValue("--mono") || "monospace"
+        const sans = style.getPropertyValue("--dimos-desktop--font--body") || "sans-serif"
+        const mono = style.getPropertyValue("--dimos-desktop--font--mono") || "monospace"
         const width = (text, font) => {
             context.font = font
             return context.measureText(text).width
@@ -310,7 +310,7 @@ export class GraphView {
         const box = this.container.getBoundingClientRect()
         const labelWidth = this.labelWidth = (edge) => {
             const context = (this.canvas ??= document.createElement("canvas")).getContext("2d")
-            context.font = `10.5px ${getComputedStyle(this.container).getPropertyValue("--mono") || "monospace"}`
+            context.font = `10.5px ${getComputedStyle(this.container).getPropertyValue("--dimos-desktop--font--mono") || "monospace"}`
             return edgeLabel(edge) && !stacked(edge) ? context.measureText(edgeLabel(edge) + "  ✎⚡").width + 14 : 0
         }
         const aspect = Math.min(2.4, Math.max(0.6, box.width / Math.max(1, box.height)))

@@ -171,16 +171,16 @@ export class Timeline {
         const [start, end] = this.range()
         const x = (time) => ((time - start) / (end - start)) * box.width
         const began = this.began()
-        context.fillStyle = color("--border")
+        context.fillStyle = color("--dimos-desktop--line--normal")
         context.fillRect(Math.max(0, x(began)), box.height / 2 - 1, box.width, 2)
         // a faint mark each minute of the session, labeled with its clock, so the track visibly scrolls
         context.font = `9px ${style.fontFamily}`
         context.textBaseline = "top"
         for (let minute = Math.max(0, Math.ceil((start - began) / 60)); began + minute * 60 <= end; minute++) {
             const at = Math.round(x(began + minute * 60)) + 0.5
-            context.fillStyle = color("--border")
+            context.fillStyle = color("--dimos-desktop--line--normal")
             context.fillRect(at, 0, 1, box.height)
-            context.fillStyle = color("--muted-fg")
+            context.fillStyle = color("--dimos-desktop--primary--fg--muted")
             context.fillText(`${minute}:00`, at + 3, 1)
         }
         const steps = this.history.steps
@@ -195,7 +195,7 @@ export class Timeline {
             if (!fault && !edit && !kinds.has("transition")) {
                 continue
             }
-            context.fillStyle = color(fault ? "--danger" : edit ? "--warn" : "--primary")
+            context.fillStyle = color(fault ? "--dimos-desktop--primary--fg--danger" : edit ? "--dimos-desktop--primary--fg--warn" : "--dimos-desktop--primary--fg--accent")
             const height = fault || edit ? box.height - 4 : box.height * 0.6
             context.fillRect(Math.round(x(step.time)) - 0.5, (box.height - height) / 2, fault ? 3 : 1.5, height)
         }

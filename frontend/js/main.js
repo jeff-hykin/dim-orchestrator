@@ -41,7 +41,7 @@ function applyTheme() {
     } catch {
         // no storage (outside Desktop): theme.css's :root stays
     }
-    const round = getComputedStyle(document.documentElement).getPropertyValue("--radius-round").trim()
+    const round = getComputedStyle(document.documentElement).getPropertyValue("--dimos-desktop--effect--radius-round").trim()
     document.documentElement.dataset.dots = /^0(px)?$/.test(round) ? "square" : "round"
 }
 applyTheme()

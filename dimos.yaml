@@ -2,11 +2,64 @@
 title: Orchestrator
 version: "0.1.0"
 spec-version: v1.10
+theme: 2
 uses:
     "@css":
+        - --dimos-desktop--chart--2
+        - --dimos-desktop--chart--3
+        - --dimos-desktop--code--bg
+        - --dimos-desktop--code--comment
+        - --dimos-desktop--code--fg
+        - --dimos-desktop--code--function
+        - --dimos-desktop--code--keyword
+        - --dimos-desktop--code--location
+        - --dimos-desktop--code--number
+        - --dimos-desktop--code--string
+        - --dimos-desktop--effect--blur
+        - --dimos-desktop--effect--radius-lg
+        - --dimos-desktop--effect--radius-md
+        - --dimos-desktop--effect--radius-pill
+        - --dimos-desktop--effect--radius-round
+        - --dimos-desktop--effect--radius-sm
+        - --dimos-desktop--effect--radius-xl
+        - --dimos-desktop--effect--shadow
+        - --dimos-desktop--effect--shadow-lg
+        - --dimos-desktop--font--body
+        - --dimos-desktop--font--display
+        - --dimos-desktop--font--mono
+        - --dimos-desktop--heading--color
+        - --dimos-desktop--heading--weight
         - --dimos-desktop--icon--primary
         - --dimos-desktop--icon--secondary
+        - --dimos-desktop--line--danger
+        - --dimos-desktop--line--focus
+        - --dimos-desktop--line--hair
+        - --dimos-desktop--line--normal
+        - --dimos-desktop--line--ok
+        - --dimos-desktop--line--strong
+        - --dimos-desktop--line--warn
         - --dimos-desktop--mode--dark
+        - --dimos-desktop--overlay--card
+        - --dimos-desktop--primary--bg--input
+        - --dimos-desktop--primary--bg--page
+        - --dimos-desktop--primary--bg--panel
+        - --dimos-desktop--primary--bg--raised
+        - --dimos-desktop--primary--fg--accent
+        - --dimos-desktop--primary--fg--accent-alt
+        - --dimos-desktop--primary--fg--danger
+        - --dimos-desktop--primary--fg--info
+        - --dimos-desktop--primary--fg--muted
+        - --dimos-desktop--primary--fg--normal
+        - --dimos-desktop--primary--fg--ok
+        - --dimos-desktop--primary--fg--warn
+        - --dimos-desktop--solid--bg--hover
+        - --dimos-desktop--solid--fg--normal
+        - --dimos-desktop--state--hover
+        - --dimos-desktop--text--label-case
+        - --dimos-desktop--text--label-track
+        - --dimos-desktop--tint--bg--accent
+        - --dimos-desktop--tint--bg--selected
+        - --dimos-desktop--view--bg
     "@dimos-gateway":
         - GET active/modules
     "@desktop-gateway":
